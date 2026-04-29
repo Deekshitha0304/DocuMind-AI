@@ -1,0 +1,68 @@
+
+CloudSphere Platform Terms and Conditions
+Last Updated: November 10, 2023
+
+1. Acceptance of Terms
+By creating an account, accessing, or using the CloudSphere Platform ("Service"), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, you may not use the Service.
+
+2. Account Registration and Responsibilities
+Users must provide accurate, current, and complete information during the registration process. You are entirely responsible for maintaining the confidentiality of your account credentials. CloudSphere is not liable for any loss or damage arising from your failure to protect your login information.
+
+3. Acceptable Use Policy
+You agree not to use the Service to:
+- Upload, post, or transmit any content that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or invasive of another's privacy.
+- Impersonate any person or entity or falsely state or otherwise misrepresent your affiliation with a person or entity.
+- Upload, post, or transmit any material that contains software viruses or any other computer code, files, or programs designed to interrupt, destroy, or limit the functionality of any computer software or hardware.
+
+4. Subscription Fees and Billing
+The Service is provided on a subscription basis. You will be billed in advance on a recurring and periodic basis (e.g., monthly or annually).
+- Late payments: If a payment is not successfully settled, due to expiration, insufficient funds, or otherwise, and you do not cancel your account, we may suspend your access to the service until we have successfully charged a valid payment method.
+- Refunds: Subscription fees are non-refundable, except where required by law.
+
+5. Conditional Rules and Service Level Agreement (SLA)
+- CloudSphere guarantees a 99.9% uptime for paid subscription tiers. If we fail to meet this SLA, you are eligible for a service credit equal to 10% of your monthly fee.
+- Free tier accounts are provided "as-is" without any SLA guarantees and may be subject to rate limiting and temporary suspensions during high-load events.
+
+6. Termination and Penalties
+We may terminate or suspend your account and bar access to the Service immediately, without prior notice or liability, under our sole discretion, for any reason whatsoever, including without limitation a breach of the Terms.
+If termination is due to a violation of the Acceptable Use Policy (e.g., hosting malicious content), we reserve the right to levy a penalty fee of $500 for administrative and remediation costs and permanently ban you from future use of any CloudSphere services.
+
+7. Limitation of Liability
+In no event shall CloudSphere, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the Service; (ii) any conduct or content of any third party on the Service.
+
+8. Governing Law
+These Terms shall be governed and construed in accordance with the laws of California, United States, without regard to its conflict of law provisions.
+
+CloudSphere Platform Terms and Conditions
+Last Updated: November 10, 2023
+
+1. Acceptance of Terms
+By creating an account, accessing, or using the CloudSphere Platform ("Service"), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, you may not use the Service.
+
+2. Account Registration and Responsibilities
+Users must provide accurate, current, and complete information during the registration process. You are entirely responsible for maintaining the confidentiality of your account credentials. CloudSphere is not liable for any loss or damage arising from your failure to protect your login information.
+
+3. Acceptable Use Policy
+You agree not to use the Service to:
+- Upload, post, or transmit any content that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or invasive of another's privacy.
+- Impersonate any person or entity or falsely state or otherwise misrepresent your affiliation with a person or entity.
+- Upload, post, or transmit any material that contains software viruses or any other computer code, files, or programs designed to interrupt, destroy, or limit the functionality of any computer software or hardware.
+
+4. Subscription Fees and Billing
+The Service is provided on a subscription basis. You will be billed in advance on a recurring and periodic basis (e.g., monthly or annually).
+- Late payments: If a payment is not successfully settled, due to expiration, insufficient funds, or otherwise, and you do not cancel your account, we may suspend your access to the service until we have successfully charged a valid payment method.
+- Refunds: Subscription fees are non-refundable, except where required by law.
+
+5. Conditional Rules and Service Level Agreement (SLA)
+- CloudSphere guarantees a 99.9% uptime for paid subscription tiers. If we fail to meet this SLA, you are eligible for a service credit equal to 10% of your monthly fee.
+- Free tier accounts are provided "as-is" without any SLA guarantees and may be subject to rate limiting and temporary suspensions during high-load events.
+
+6. Termination and Penalties
+We may terminate or suspend your account and bar access to the Service immediately, without prior notice or liability, under our sole discretion, for any reason whatsoever, including without limitation a breach of the Terms.
+If termination is due to a violation of the Acceptable Use Policy (e.g., hosting malicious content), we reserve the right to levy a penalty fee of $500 for administrative and remediation costs and permanently ban you from future use of any CloudSphere services.
+
+7. Limitation of Liability
+In no event shall CloudSphere, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the Service; (ii) any conduct or content of any third party on the Service.
+
+8. Governing Law
+These Terms shall be governed and construed in accordance with the laws of California, United States, without regard to its conflict of law provisions.

@@ -1,0 +1,152 @@
+# 🧠 DocuMind AI
+
+## 1. Project Title + Description
+**DocuMind AI** is a production-quality Retrieval-Augmented Generation (RAG) system designed to parse, analyze, and simplify complex real-world documents. It acts as an intelligent Q&A engine that reads dense material (such as legal agreements and policies) and extracts human-readable insights with precise, traceable citations.
+
+## 2. Problem Statement
+Real-world documents like privacy policies, loan agreements, and insurance contracts are incredibly difficult to understand due to heavy jargon, dense formatting, and complex conditional clauses. Consumers often struggle to find answers to simple questions buried within these texts.
+
+DocuMind AI solves this problem by:
+- Automatically extracting and breaking down content into meaningful contexts.
+- Transforming complex texts into simple, accurate, and direct answers.
+- Eliminating hallucinations by strictly grounding answers in the source material.
+- Supplying source citations (filename + page/section) so users can verify the information easily.
+
+## 3. Tech Stack
+
+- **Python**: 3.10+
+- **Document Loading**: `pypdf` (6.10.2), `python-docx` (1.2.0)
+- **Tokenization & Embeddings**: `sentence-transformers` (5.1.2), `transformers` (4.57.6)
+- **Vector Database**: `faiss-cpu` (1.13.0)
+- **LLM Engine**: `Ollama` (Local), utilizing `llama3`
+- **HTTP Client**: `requests` (2.32.5)
+- **Environment Management**: `python-dotenv`
+
+## 4. Architecture Overview
+DocuMind AI implements a strict separation of concerns through a two-step RAG pipeline:
+
+```
+User Query → Query Embedding → FAISS Vector Search → Top-K Chunks → LLM → Answer + Sources
+```
+
+1. **Ingestion Pipeline (`ingest.py`)**:
+   - **Load**: Documents are processed maintaining structural metadata (e.g., page numbers, sections).
+   - **Chunk**: Text is divided into overlapping blocks using token-aware splitting.
+   - **Embed**: Batches of text are vectorized using a local Sentence-Transformers model.
+   - **Store**: The generated embeddings are indexed locally via FAISS, and their metadata is mapped and persisted to disk.
+
+2. **Query Pipeline (`query.py`)**:
+   - **Retrieve**: The user's query is embedded and compared against the FAISS index to find the Top-K most similar chunks.
+   - **Generate**: The retrieved context is passed alongside the query to a local LLM via Ollama. 
+   - **Format**: The system responds with a clear explanation and explicit citations. If the context doesn't contain the answer, it gracefully fallback to an exact message.
+
+### Design Principle: Separation of Indexing vs Querying
+
+- **`ingest.py`** runs **once** to parse documents, generate embeddings, and build the FAISS vector store on disk.
+- **`query.py`** runs **repeatedly** for every user query, loading the pre-built index without re-processing any documents.
+- This separation prevents redundant re-indexing, reduces startup time, and keeps the query loop fast and lightweight.
+
+## 5. Chunking Strategy
+- **Size**: 400 tokens
+- **Overlap**: 80 tokens
+- **Reasoning**: A token-based fixed chunk size ensures that chunks are densely packed with information but small enough to fit within an LLM's context window. An overlap of 80 tokens prevents critical sentences or multi-clause rules from being cut off arbitrarily between two chunks, maintaining semantic coherence during retrieval.
+
+## 6. Embedding Model
+- **Model**: `all-MiniLM-L6-v2`
+- **Why Chosen**: This model strikes an exceptional balance between performance and computational efficiency. It operates extremely quickly on CPU environments, producing dense 384-dimensional vectors that are highly effective for asymmetric semantic search (where short queries search against long document passages) without requiring cloud GPU processing.
+
+## 7. Vector Database
+- **Tool**: `FAISS (Facebook AI Similarity Search)`
+- **Why Chosen**: FAISS is a highly optimized library for rapid similarity search of dense vectors. Using `IndexFlatL2`, we perform exact nearest-neighbor search natively in-memory without the overhead of spinning up a separate database service. Local persistence ensures instant start-up for future queries.
+
+## 7a. Retrieval Strategy
+
+- **Top-K = 3**: Only the 3 most semantically relevant chunks are retrieved per query, keeping context focused and reducing noise passed to the LLM.
+- **Score Threshold Filtering**: Chunks below a minimum similarity score are discarded, ensuring only genuinely relevant passages are used.
+- **Effect**: Higher precision answers with reduced risk of hallucination caused by loosely related context.
+
+## 7b. Command Line Interface (CLI)
+
+The interactive query loop (`query.py`) provides a clean terminal experience:
+
+- Accepts free-form natural language questions in a continuous loop.
+- For each query, displays:
+  - **Retrieved Context** — the top matching document chunks with filename and page reference.
+  - **Answer** — a simplified, human-readable response generated by the local LLM.
+  - **Sources** — citations grouped by filename with page numbers listed.
+- If no relevant information is found, returns the exact fallback message:
+  > `This information is not available in the provided documents.`
+- Type `exit` or `quit` to terminate the session.
+
+## 8. Setup Instructions
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository_url>
+   cd documind-ai
+   ```
+
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows use `venv\\Scripts\\activate`
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Install and run Ollama:**
+   - Download from [Ollama.com](https://ollama.com/)
+   - Start the service and pull the model:
+     ```bash
+     ollama serve
+     ollama pull llama3
+     ```
+
+## 9. Environment Variables
+Create a `.env` file in the root directory.
+
+```env
+# Example .env configuration
+OLLAMA_URL=http://localhost:11434/api/generate
+OLLAMA_MODEL=llama3
+```
+
+- `OLLAMA_URL`: The API endpoint for your local Ollama instance.
+- `OLLAMA_MODEL`: The local LLM model name you wish to use (e.g., `mistral` or `llama3`).
+
+## 10. Run Instructions
+
+**Step 1: Indexing the Documents**
+Ensure your documents are in the `/docs` folder, then run:
+```bash
+python ingest.py
+```
+*This will create the `vectorstore/` directory containing `faiss_index.bin` and `metadata.pkl`.*
+
+**Step 2: Querying the System**
+To start the interactive CLI loop, run:
+```bash
+python query.py
+```
+*Type your queries, and use 'exit' or 'quit' to terminate.*
+
+## 11. Example Queries
+
+1. **Query**: "What is the late fee if I miss my loan payment by 10 days?"
+   - *Expected Behavior*: Returns the 5% late fee penalty from the Loan Agreement with citations.
+2. **Query**: "Does the insurance policy cover earthquakes?"
+   - *Expected Behavior*: Identifies it as an exclusion, noting the exception for ensuing fires.
+3. **Query**: "What happens if I scrape data from the GlobalTech platform?"
+   - *Expected Behavior*: Explains the penalty of account termination and possible $100,000 legal action.
+4. **Query**: "Are my subscription fees refundable on CloudSphere?"
+   - *Expected Behavior*: Confirms they are non-refundable except where required by law.
+5. **Query**: "What is the recipe for a chocolate cake?"
+   - *Expected Behavior*: System rejects the query returning exactly: "This information is not available in the provided documents."
+
+## 12. Known Limitations
+- **Visual Content**: The current pipeline strips complex tables and images; it primarily retrieves raw text context.
+- **Local Compute Bound**: Answer generation speed is directly dependent on the machine's local CPU/GPU capability due to the reliance on local LLMs.
+- **Dumb Retrieval**: The `IndexFlatL2` retrieval doesn't natively handle hybrid search (keyword + semantic). Pure keyword queries might slightly underperform compared to natural language queries.
